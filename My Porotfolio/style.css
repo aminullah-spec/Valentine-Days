@@ -1,0 +1,286 @@
+/* =====================================================
+   RESET
+===================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%}
+
+/* =====================================================
+   BODY
+===================================================== */
+body{
+    min-height:100svh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    padding:calc(30px + env(safe-area-inset-bottom));
+    font-family:'Poppins',sans-serif;
+    transition:1s;
+}
+body.page1{background:linear-gradient(135deg,#ffe5d9,#ffd6e8)}
+body.page2{background:linear-gradient(135deg,#e0c3fc,#fbc8d4)}
+
+/* =====================================================
+   CARD
+===================================================== */
+.card{
+    background:white;
+    width:100%;
+    max-width:600px;
+    min-height:auto;
+    padding:clamp(20px,5vw,45px);
+    border-radius:40px;
+    text-align:center;
+    box-shadow:0 30px 70px rgba(255,105,180,.35);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+    z-index:5;
+}
+
+/* =====================================================
+   CAT
+===================================================== */
+.cat img{
+    width:min(250px,70vw);
+    animation:catFloat 2.2s infinite ease-in-out;
+}
+@keyframes catFloat{50%{transform:translateY(-14px)}}
+
+/* =====================================================
+   TEXT
+===================================================== */
+h1{
+    font-family:'Fredoka',cursive;
+    color:#ff5d8f;
+    font-size:clamp(22px,6vw,32px);
+    margin:18px 0 12px;
+    animation:breathe 3s ease-in-out infinite;
+}
+
+#text{
+    font-family:'Fredoka',cursive;
+    color:#ff5d8f;
+    font-size:clamp(18px,5vw,24px);
+    margin-bottom:14px;
+    animation:wiggle 2.5s ease-in-out infinite;
+}
+
+@keyframes breathe{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.06)}
+}
+@keyframes wiggle{
+    0%,100%{transform:rotate(0)}
+    25%{transform:rotate(2deg)}
+    75%{transform:rotate(-2deg)}
+}
+
+/* =====================================================
+   TEXT EFFECT
+===================================================== */
+@keyframes pulsingGlow{
+    0%,100%{text-shadow:0 0 8px #ff5d8f}
+    50%{text-shadow:0 0 24px #ff8fab}
+}
+.pulsingGlow{animation:pulsingGlow 2s infinite}
+
+.rainbowShimmer{
+    background:linear-gradient(45deg,#ff5d8f,#ffd6e8,#c77dff,#ff5d8f);
+    background-size:400% 400%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:rainbow 3s infinite;
+}
+@keyframes rainbow{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* =====================================================
+   BUTTON
+===================================================== */
+.buttons{margin-top:26px}
+
+button{
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-family:'Fredoka',cursive;
+    transition:.3s;
+
+    /* PERKECIL DI SINI */
+    font-size:clamp(14px,3.8vw,18px);
+    padding:clamp(10px,3vw,14px) clamp(20px,6vw,30px);
+}
+
+
+button:hover{transform:scale(1.08)}
+
+#yesBtn,#noBtn{
+    background:linear-gradient(135deg,#ff5d8f,#ff8fab);
+    color:white;
+}
+#nextBtn{
+    background:linear-gradient(135deg,#c77dff,#e0aaff);
+    color:white;
+    margin-top:24px;
+}
+
+/* =====================================================
+   FORM
+===================================================== */
+.form{width:100%;margin-top:20px}
+.form input{
+    width:100%;
+    padding:18px;
+    margin-top:14px;
+    border-radius:26px;
+    border:1px solid #ddd;
+    font-size:18px;
+}
+
+/* =====================================================
+   FINAL TEXT
+===================================================== */
+.final-text{
+    font-family:'Fredoka',cursive;
+    font-size:clamp(20px,5.5vw,28px);
+    color:#ff5d8f;
+    animation:pulsingGlow 2s infinite;
+    white-space:pre-line;
+}
+
+/* =====================================================
+   POPUP
+===================================================== */
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+.popup-box{
+    background:linear-gradient(135deg,#ff5d8f,#ff8fab);
+    color:white;
+    padding:34px 40px;
+    border-radius:34px;
+    text-align:center;
+}
+
+/* =====================================================
+   EFFECT
+===================================================== */
+.effect{
+    position:fixed;
+    font-size:28px;
+    pointer-events:none;
+    animation:fadeUp 1.4s linear forwards;
+    z-index:50;
+}
+@keyframes fadeUp{
+    to{transform:translateY(-60px);opacity:0}
+}
+.flower{
+    position:fixed;
+    top:-20px;
+    font-size:26px;
+    animation:fall linear forwards;
+    pointer-events:none;
+    z-index:40;
+}
+@keyframes fall{
+    to{transform:translateY(110vh);opacity:0}
+}
+
+/* =====================================================
+   UTIL
+===================================================== */
+.hidden{display:none}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+@media(max-width:480px){
+    .buttons{
+        display:flex;
+        flex-direction:column;
+        gap:14px;
+    }
+}
+
+
+@media (max-width:480px){
+    #yesBtn, #noBtn{
+        font-size:14px;
+        padding:10px 22px;
+    }
+}
+
+.romantic-intro{
+    font-family:'Fredoka',cursive;
+    font-size:clamp(16px,4.5vw,22px);
+    color:#ff7aa2;
+    margin:18px 0 22px;
+    line-height:1.5;
+}
+
+#nameInput{
+    width:100%;
+    padding:18px;
+    border-radius:26px;
+    border:1px solid #ffd6e8;
+    font-size:18px;
+    text-align:center;
+    outline:none;
+    transition:.3s;
+}
+
+#nameInput:focus{
+    border-color:#ff8fab;
+    box-shadow:0 0 0 3px rgba(255,143,171,.25);
+}
+
+.romantic-btn{
+    margin-top:22px;
+    background:linear-gradient(135deg,#ff5d8f,#ff8fab);
+    color:white;
+    padding:14px 38px;
+}
+
+
+/* Animasi popup romantis */
+.popup{
+    background:rgba(255,182,193,.35);
+    backdrop-filter:blur(6px);
+}
+
+.popup-box{
+    animation:popRomantic .45s ease-out;
+}
+
+@keyframes popRomantic{
+    from{
+        transform:scale(.75) translateY(20px);
+        opacity:0;
+    }
+    to{
+        transform:scale(1) translateY(0);
+        opacity:1;
+    }
+}
+
+/* Popup TANPA tombol */
+.popup-box.no-action button{
+    display:none;
+}
+
+

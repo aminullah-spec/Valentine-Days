@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Lucu 🐱</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="page1">
+<div class="card" id="page0">
+    <div class="cat">
+        <img src="gifs/A.gif" style="width:min(220px,70vw)">
+    </div>
+
+    <h1 class="pulsingGlow">
+        Hai kamu… 🤍
+    </h1>
+
+    <p class="romantic-intro">
+        Sebelum lanjut,<br>
+        aku boleh tau nama kamu nggak?
+    </p>
+
+    <input
+        type="text"
+        id="nameInput"
+        placeholder="Tulis nama kamu di sini 💕"
+        autocomplete="off"
+    >
+
+    <button id="startBtn" class="romantic-btn">
+        Makasihh yaaaa 💖
+    </button>
+</div>
+
+
+
+<!-- AUDIO -->
+<audio id="clickSound" src="sounds/click.mp3"></audio>
+<audio id="yesSound" src="sounds/love.mp3"></audio>
+<audio id="fireSound" src="sound/Love Februari.mp3" loop></audio>
+
+<div class="card hidden" id="page1">
+    <div class="cat">
+        <img id="catImg" src="gifs/A.gif">
+    </div>
+
+    <h1 id="title" class="pulsingGlow">Ehh kamu, aku mau nanya sesuatu 😳</h1>
+    <p id="text" class="rainbowShimmer">Kamu mau ngga jadi valentine-ku? 💖</p>
+
+    <div class="buttons" id="buttons">
+        <button id="yesBtn">IYA 💖</button>
+        <button id="noBtn">NGGAK 🙈</button>
+    </div>
+
+    <button id="nextBtn" class="hidden">Lanjut Yaaaaa 👉👈</button>
+
+    <div class="form hidden" id="dateForm">
+        <p class="final-text">Kamu maunya kita ketemu kapan? 😆</p>
+        <br><input type="date" id="date">
+        <input type="time" id="time">
+        <button id="submitBtn" style="margin-top:14px;background:#ff5d8f;color:white">Ketemuuu yaaa 💕</button>
+    </div>
+</div>
+
+<div class="card hidden" id="page2">
+    <img src="gifs/F.gif" style="width:min(250px,70vw)">
+    <h1 class="final-text">FIX RESMI 💖</h1>
+    <p id="resultText" class="final-text"></p>
+    <p class="final-text">Aku tunggu yaa… jangan PHP lohhhhh 🥺</p>
+</div>
+
+<div class="popup hidden" id="popup">
+    <div class="popup-box no-action">
+        <p id="popupText"></p>
+        <button id="popupBtn" onclick="closePopup()">Okeee 💕</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
